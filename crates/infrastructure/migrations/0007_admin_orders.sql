@@ -1,0 +1,11 @@
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS courier_name TEXT CHECK (courier_name IS NULL OR length(btrim(courier_name)) BETWEEN 1 AND 160);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS tracking_number TEXT CHECK (tracking_number IS NULL OR length(btrim(tracking_number)) BETWEEN 1 AND 160);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS admin_notes TEXT CHECK (admin_notes IS NULL OR length(admin_notes) <= 10000);
+ALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_status_check;
+ALTER TABLE orders ADD CONSTRAINT orders_status_check CHECK (status IN ('pending_payment','paid','confirmed','processing','shipped','completed','cancelled'));
+ALTER TABLE order_status_history DROP CONSTRAINT IF EXISTS order_status_history_new_status_check;
+ALTER TABLE order_status_history ADD CONSTRAINT order_status_history_new_status_check CHECK (new_status IN ('pending_payment','paid','confirmed','processing','shipped','completed','cancelled'));
+ALTER TABLE security_audit_logs DROP CONSTRAINT IF EXISTS security_audit_logs_event_check;
+ALTER TABLE security_audit_logs ADD CONSTRAINT security_audit_logs_event_check CHECK (event IN ('login_success','login_failure','logout','authorization_denied','product_created','product_updated','product_deactivated','variant_created','inventory_adjusted','category_created','category_deactivated','image_uploaded','image_deleted','order_payment_confirmed','order_processing_started','order_shipped','order_completed','order_cancelled','order_tracking_updated'));
+CREATE INDEX orders_created_idx ON orders (created_at DESC);
+CREATE INDEX orders_number_pattern_idx ON orders (order_number text_pattern_ops);

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS featured_products (product_id UUID PRIMARY KEY REFERENCES products(id) ON DELETE CASCADE, sort_order INTEGER NOT NULL DEFAULT 0 CHECK (sort_order >= 0));
+CREATE INDEX IF NOT EXISTS featured_products_sort_idx ON featured_products (sort_order);
+ALTER TABLE security_audit_logs DROP CONSTRAINT IF EXISTS security_audit_logs_event_check;
+ALTER TABLE security_audit_logs ADD CONSTRAINT security_audit_logs_event_check CHECK (event IN ('login_success','login_failure','logout','authorization_denied','product_created','product_updated','product_deactivated','variant_created','inventory_adjusted','category_created','category_deactivated','image_uploaded','image_deleted','order_payment_confirmed','order_processing_started','order_shipped','order_completed','order_cancelled','order_tracking_updated','settings_updated','banner_created','banner_updated','content_updated','featured_products_updated'));

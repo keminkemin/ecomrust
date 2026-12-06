@@ -1,0 +1,17 @@
+FROM rust:1.100.1-bookworm
+
+ENV CARGO_HOME=/usr/local/cargo \
+    RUST_BACKTRACE=1 \
+    CARGO_BUILD_JOBS=2 \
+    PATH=/usr/local/cargo/bin:${PATH}
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends pkg-config libssl-dev build-essential ca-certificates curl nodejs npm postgresql-client \
+    && rustup component add rustfmt clippy \
+    && rustup target add wasm32-unknown-unknown \
+    && cargo install cargo-leptos --locked \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+CMD ["cargo", "leptos", "watch"]

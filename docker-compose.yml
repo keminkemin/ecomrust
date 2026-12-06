@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: ecommerce
+      POSTGRES_PASSWORD: ecommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecommerce -d ecommerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - ecommerce_dev
+
+  rust-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    working_dir: /workspace
+    environment:
+      DATABASE_URL: postgres://ecommerce:ecommerce@postgres:5432/ecommerce
+      APP_ENV: development
+      APP_HOST: 0.0.0.0
+      APP_PORT: 3000
+      APP_BASE_URL: http://127.0.0.1:${RUST_DEV_HTTP_PORT:-3001}
+      SESSION_SECRET: development-only-change-me
+      STORAGE_BACKEND: local
+      STORAGE_PATH: /workspace/storage
+      RUST_LOG: info
+      CARGO_BUILD_JOBS: 2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${RUST_DEV_HTTP_PORT:-3001}:3000"
+    volumes:
+      - .:/workspace
+      - cargo_registry:/usr/local/cargo/registry
+      - cargo_git:/usr/local/cargo/git
+      - cargo_target:/workspace/target
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - ecommerce_dev
+
+volumes:
+  postgres_data:
+  cargo_registry:
+  cargo_git:
+  cargo_target:
+
+networks:
+  ecommerce_dev:
+    name: ecommerce_dev

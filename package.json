@@ -1,0 +1,14 @@
+{
+  "name": "rust-ecommerce-assets",
+  "private": true,
+  "scripts": {
+    "tailwind:build": "tailwindcss -i ./styles/tailwind.css -o ./crates/app/public/styles.css --minify",
+    "tailwind:watch": "tailwindcss -i ./styles/tailwind.css -o ./crates/app/public/styles.css --watch",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "@playwright/test": "^1.52.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

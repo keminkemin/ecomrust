@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@source "../crates/app/src";
+
+@theme {
+  --color-brand-50: #eefbf6;
+  --color-brand-100: #d7f5e8;
+  --color-brand-200: #afe9d0;
+  --color-brand-300: #7bd8b5;
+  --color-brand-400: #45c094;
+  --color-brand-500: #1fa477;
+  --color-brand-600: #148761;
+  --color-brand-700: #117052;
+  --color-brand-900: #0b4435;
+  --color-brand-950: #062c24;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}

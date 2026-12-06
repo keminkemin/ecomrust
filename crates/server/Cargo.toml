@@ -1,0 +1,39 @@
+[package]
+name = "server"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["ssr"]
+ssr = ["app/ssr"]
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[[bin]]
+name = "admin-bootstrap"
+path = "src/bin/admin_bootstrap.rs"
+
+[dependencies]
+anyhow.workspace = true
+application = { path = "../application" }
+app = { path = "../app", default-features = false }
+argon2.workspace = true
+axum.workspace = true
+clap.workspace = true
+domain = { path = "../domain" }
+dotenvy.workspace = true
+infrastructure = { path = "../infrastructure" }
+leptos.workspace = true
+leptos_axum.workspace = true
+leptos_config.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
